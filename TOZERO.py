@@ -1,0 +1,16 @@
+import cv2
+import matplotlib.pyplot as plt
+img=cv2.imread("D:/3103dip/A.png")
+img1=cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+ret,thresh=cv2.threshold(img1,70,255,cv2.THRESH_BINARY)
+ret,thresh1=cv2.threshold(img1,70,255,cv2.THRESH_BINARY_INV)
+ret,thresh2=cv2.threshold(img1,70,255,cv2.THRESH_TRUNC)
+ret,thresh3=cv2.threshold(img1,70,255,cv2.THRESH_TOZERO)
+ret,thresh4=cv2.threshold(img1,70,255,cv2.THRESH_TOZERO_INV)
+plt.subplot(331), plt.imshow(img1), plt.title("original"), plt.axis("off")
+plt.subplot(332), plt.imshow(thresh), plt.title("BINARY"), plt.axis("off")
+plt.subplot(333), plt.imshow(thresh1), plt.title("BINARY_INV"), plt.axis("off")
+plt.subplot(334), plt.imshow(thresh2), plt.title("TRUNC"), plt.axis("off")
+plt.subplot(335), plt.imshow(thresh3), plt.title("TOZERO"), plt.axis("off")
+plt.subplot(336), plt.imshow(thresh4), plt.title("TOZERO_INV"), plt.axis("off")
+plt.show()
